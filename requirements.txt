@@ -1,0 +1,64 @@
+# Core Python
+python-dotenv
+requests
+aiohttp
+
+# AI/ML
+numpy
+pandas
+scikit-learn
+tensorflow
+torch
+torchaudio
+torchvision
+opencv-python-headless
+xgboost
+
+# NLP
+nltk
+spacy
+transformers
+sentence-transformers
+
+# Data Visualization (optional for debugging ML models)
+matplotlib
+seaborn
+plotly
+
+# FastAPI/Django/Flask - choose what fits per microservice
+fastapi
+uvicorn
+flask
+django
+
+# IoT & MQTT
+paho-mqtt
+
+# Kafka (real-time pipelines)
+kafka-python
+
+# Database
+motor         # Async MongoDB
+pymongo
+redis
+sqlalchemy
+
+# APIs & Utils
+httpx
+twilio
+python-magic
+pyqrcode
+pyzbar
+
+# M-Pesa + Kenyan dev focus
+mpesa-sdk    # (You might replace this with your custom code or Safaricom integration)
+
+# DevOps / Tooling
+gunicorn
+pytest
+black
+isort
+flake8
+docker
+kubernetes
+python-kubernetes

@@ -90,3 +90,4 @@ Apache 2.0
 **Contribute**: [GitHub Link] | **Contact**: team@nbo360.ke  
 
 ```
+using this info lets setup our branches step by step walk me though

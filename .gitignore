@@ -1,0 +1,72 @@
+# Node
+node_modules/
+dist/
+.env
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+env/
+venv/
+
+# VS Code
+.vscode/
+
+# Docker
+*.pid
+*.log
+*.db
+docker-compose.override.yml
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.tar.gz
+*.whl
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Frontend build
+dashboard/.next/
+dashboard/.env.local
+dashboard/.turbo/
+
+# Mongo & Redis data (optional for local dev)
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.log
+*.sqlite3
+
+# Virtual environments
+.venv/
+env/
+venv/
+
+# VSCode
+.vscode/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Docker
+*.pid
+.env
+docker-compose.override.yml
+
+# Node.js frontend (dashboard/)
+node_modules/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/

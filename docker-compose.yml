@@ -1,0 +1,94 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: nbo360-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:7
+    container_name: nbo360-redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  mqtt:
+    image: eclipse-mosquitto
+    container_name: nbo360-mqtt
+    restart: always
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./ops/mosquitto.conf:/mosquitto/config/mosquitto.conf
+
+  anpr:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app/backend/anpr
+    command: ["python3", "main.py"]
+    volumes:
+      - .:/app
+    ports:
+      - "8001:8000"
+    depends_on:
+      - mongo
+
+  traffic-control:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app/backend/traffic-control
+    command: ["npm", "run", "dev"]
+    volumes:
+      - .:/app
+    ports:
+      - "8002:3000"
+    depends_on:
+      - mongo
+      - redis
+
+  crime-reporting:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app/backend/crime-reporting
+    command: ["python3", "app.py"]
+    volumes:
+      - .:/app
+    ports:
+      - "8003:8000"
+    depends_on:
+      - redis
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app/dashboard
+    command: ["npm", "run", "dev"]
+    volumes:
+      - .:/app
+    ports:
+      - "3000:3000"
+
+  ai-ml:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app/ai-ml
+    command: ["python3", "main.py"]
+    volumes:
+      - .:/app
+    depends_on:
+      - mongo
+
+volumes:
+  mongo_data:
+  redis_data:
